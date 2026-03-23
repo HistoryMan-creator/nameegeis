@@ -205,7 +205,10 @@
         <div id="toast-content" class="text-slate-50 font-bold text-xs sm:text-sm px-4 py-2 rounded-l-lg shadow-lg flex items-center gap-2 border-y-2 border-l-2"></div>
     </div>
     <div id="hw-alert" class="hidden no-print bg-yellow-100 border-b-2 border-yellow-500 text-yellow-900 p-2 text-center text-xs font-bold shadow-md">⚠️ РЕЖИМ ДЗ: осталось <span id="hw-remaining" class="text-rose-600">0</span></div>
-    <div id="personal-hw-alert" class="hidden no-print bg-rose-100 border-b-2 border-rose-500 text-rose-900 p-2 text-center text-xs font-bold shadow-sm transition-colors animate-pulse">🔥 ДОЛГ УЧИТЕЛЮ: решите <span id="personal-hw-remaining" class="text-rose-600 font-black text-sm">0</span> линий!</div>
+    <div id="personal-hw-alert" class="hidden no-print bg-rose-100 border-b-2 border-rose-500 text-rose-900 p-2 text-center text-xs font-bold shadow-sm transition-colors animate-pulse">
+        🔥 ДОЛГ УЧИТЕЛЮ: <span id="personal-hw-remaining" class="text-rose-600 font-black text-sm">0</span> строк
+        <span id="personal-hw-breakdown" class="text-rose-700 font-bold ml-1"></span>
+    </div>
 
     <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
     <main class="no-print flex-grow max-w-5xl mx-auto w-full flex flex-col relative px-4 pt-4 pb-4">
@@ -404,37 +407,147 @@
         </div>
     </div>
 
-    <!-- Онбординг для новых пользователей -->
+    <!-- Онбординг для новых пользователей (6 слайдов) -->
     <div id="onboarding-overlay" class="fixed inset-0 bg-black/80 z-[10010] hidden flex items-center justify-center backdrop-blur-sm no-print">
-        <div class="bg-white dark:bg-[#1e1e1e] rounded-3xl p-8 max-w-sm mx-4 text-center shadow-2xl">
+        <div class="bg-white dark:bg-[#1e1e1e] rounded-3xl p-6 max-w-sm mx-4 text-center shadow-2xl w-[92%]">
+
+            <!-- Слайд 1: Добро пожаловать -->
             <div id="onb-step-1">
-                <div class="text-6xl mb-4">🏛️</div>
+                <div class="text-6xl mb-3">🏛️</div>
                 <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Добро пожаловать!</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">Тренажёр ЕГЭ по истории.<br>Задания №4, №5 и №7 — всё в одном месте.</p>
-                <div class="flex gap-2">
-                    <button onclick="nextOnbStep(2)" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">
+                    Тренажёр ЕГЭ по истории России.<br>
+                    Задания <b>№4</b> (география), <b>№5</b> (личности) и <b>№7</b> (культура) — всё в одном месте.
+                </p>
+                <div class="bg-blue-50 dark:bg-blue-900/20 rounded-2xl p-3 mb-5 text-left">
+                    <div class="flex items-center gap-2 mb-1"><span class="text-lg">📍</span><span class="text-xs font-black text-gray-700 dark:text-gray-300">№4 — Карты и события</span></div>
+                    <div class="flex items-center gap-2 mb-1"><span class="text-lg">👤</span><span class="text-xs font-black text-gray-700 dark:text-gray-300">№5 — Исторические личности</span></div>
+                    <div class="flex items-center gap-2"><span class="text-lg">🎨</span><span class="text-xs font-black text-gray-700 dark:text-gray-300">№7 — Памятники культуры</span></div>
                 </div>
+                <button onclick="nextOnbStep(2)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
             </div>
+
+            <!-- Слайд 2: Умное повторение (SRS) -->
             <div id="onb-step-2" class="hidden">
-                <div class="text-6xl mb-4">🎯</div>
-                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Как играть?</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">Выберите задание и режим.<br>Перетаскивайте факты в ячейки таблицы.<br>Система запоминает ваш прогресс.</p>
-                <div class="flex gap-2">
-                    <button onclick="nextOnbStep(3)" class="flex-1 bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
+                <div class="text-6xl mb-3">🧠</div>
+                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Умное повторение</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">
+                    Приложение использует алгоритм <b>SRS</b> (Spaced Repetition System) — научно доказанный метод запоминания.
+                </p>
+                <div class="bg-amber-50 dark:bg-amber-900/20 rounded-2xl p-3 mb-3 text-left space-y-2">
+                    <div class="flex items-start gap-2">
+                        <span class="text-base shrink-0">📈</span>
+                        <p class="text-xs text-gray-600 dark:text-gray-400"><b>Кривая Эббингауза:</b> без повторений человек забывает 70% за 24 часа. SRS повторяет нужные факты именно в момент, когда мозг их почти забыл.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-base shrink-0">⏱️</span>
+                        <p class="text-xs text-gray-600 dark:text-gray-400"><b>Интервалы растут:</b> 1й раз → через 4ч → через 12ч → через 2 дня → через 7 дней. Каждое верное повторение удваивает интервал.</p>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="text-base shrink-0">🎯</span>
+                        <p class="text-xs text-gray-600 dark:text-gray-400"><b>Оценка уверенности:</b> отвечай «Помню» или «Сомневаюсь» — алгоритм подстраивает расписание под тебя.</p>
+                    </div>
                 </div>
+                <button onclick="nextOnbStep(3)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
             </div>
+
+            <!-- Слайд 3: Система баллов -->
             <div id="onb-step-3" class="hidden">
-                <div class="text-6xl mb-4">🔥</div>
-                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Режимы</h2>
-                <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 leading-relaxed"><b>Обычный</b> — классика ЕГЭ<br><b>Спидран</b> — гонка на время<br><b>Карточки</b> — интервальное повторение<br><b>Ошибки</b> — работа над слабыми местами</p>
-                <div class="flex gap-2">
-                    <button onclick="finishOnboarding()" class="flex-1 bg-emerald-500 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Начать! 🚀</button>
+                <div class="text-6xl mb-3">⭐</div>
+                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Как работает прогресс?</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-relaxed">Каждый факт имеет <b>уровень изученности</b> от 0 до 3+.</p>
+                <div class="grid grid-cols-2 gap-2 mb-4 text-left">
+                    <div class="bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <div class="text-xs font-black text-gray-700 dark:text-gray-300 mb-1">🆕 Новый факт</div>
+                        <div class="text-[10px] text-gray-500">Баллы: 0 | Уровень: 0<br>Повторяется при каждом сеансе</div>
+                    </div>
+                    <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-2.5">
+                        <div class="text-xs font-black text-blue-700 dark:text-blue-300 mb-1">📚 Изучается</div>
+                        <div class="text-[10px] text-gray-500">Баллы: 1–2 | Уровень: 0<br>Повтор через 4–12 часов</div>
+                    </div>
+                    <div class="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-2.5">
+                        <div class="text-xs font-black text-emerald-700 dark:text-emerald-300 mb-1">✅ Выучено</div>
+                        <div class="text-[10px] text-gray-500">Баллы: 3 | Уровень: 1+<br>Повтор через 2–14 дней</div>
+                    </div>
+                    <div class="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-2.5">
+                        <div class="text-xs font-black text-purple-700 dark:text-purple-300 mb-1">🧠 В памяти</div>
+                        <div class="text-[10px] text-gray-500">Уровень 3+ | Показатель 🧠<br>Долгосрочная память</div>
+                    </div>
                 </div>
+                <button onclick="nextOnbStep(4)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
             </div>
-            <div class="flex justify-center gap-2 mt-4">
+
+            <!-- Слайд 4: Режимы -->
+            <div id="onb-step-4" class="hidden">
+                <div class="text-6xl mb-3">🎮</div>
+                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Режимы обучения</h2>
+                <div class="space-y-2 mb-4 text-left">
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">📋</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Обычный</div><div class="text-[10px] text-gray-500">Таблица как на реальном ЕГЭ — drag&drop фактов</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">🃏</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Карточки (задание №7)</div><div class="text-[10px] text-gray-500">Флеш-карточки по культуре с алгоритмом SRS</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">⚡</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Спидран</div><div class="text-[10px] text-gray-500">3 минуты на максимум строк — тренирует скорость</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">🕵️</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Секретный архив + Красный карандаш</div><div class="text-[10px] text-gray-500">Работа с историческими документами и поиск ошибок</div></div>
+                    </div>
+                </div>
+                <button onclick="nextOnbStep(5)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
+            </div>
+
+            <!-- Слайд 5: Статистика и учитель -->
+            <div id="onb-step-5" class="hidden">
+                <div class="text-6xl mb-3">📊</div>
+                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Статистика и прогресс</h2>
+                <div class="space-y-2 mb-4 text-left">
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">🔥</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Стрик</div><div class="text-[10px] text-gray-500">Серия верных ответов подряд — старайся не прерывать!</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">🧠</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Память %</div><div class="text-[10px] text-gray-500">Доля выученных фактов, которые ещё не «протухли» — держи выше 80%!</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">👨‍🏫</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">Кабинет учителя</div><div class="text-[10px] text-gray-500">Учитель видит твой прогресс, может назначать домашние задания</div></div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 dark:bg-[#2c2c2c] rounded-xl p-2.5">
+                        <span class="text-xl shrink-0">⚔️</span>
+                        <div><div class="text-xs font-black text-gray-800 dark:text-gray-200">PvP Дуэли</div><div class="text-[10px] text-gray-500">Соревнуйся с одноклассниками в режиме реального времени!</div></div>
+                    </div>
+                </div>
+                <button onclick="nextOnbStep(6)" class="w-full bg-blue-600 text-white py-3 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm">Далее →</button>
+            </div>
+
+            <!-- Слайд 6: Настройка профиля + старт -->
+            <div id="onb-step-6" class="hidden">
+                <div class="text-6xl mb-3">🚀</div>
+                <h2 class="text-xl font-black text-gray-800 dark:text-gray-200 mb-2">Готово! Последний шаг</h2>
+                <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 leading-relaxed">Укажи своё имя и код класса, чтобы учитель видел твой прогресс.</p>
+                <div class="flex flex-col gap-3 mb-5">
+                    <input type="text" id="onb-name-input" placeholder="Фамилия Имя, класс (11А)" class="w-full p-3 border border-gray-200 dark:border-[#3f3f46] rounded-xl dark:bg-[#181818] dark:text-gray-300 outline-none font-bold text-sm shadow-inner text-center">
+                    <input type="text" id="onb-class-input" placeholder="Код класса (от учителя)" class="w-full p-3 border border-gray-200 dark:border-[#3f3f46] rounded-xl dark:bg-[#181818] dark:text-gray-300 outline-none font-bold text-sm shadow-inner text-center font-mono">
+                </div>
+                <button onclick="finishOnboarding()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white py-3.5 rounded-xl font-black uppercase tracking-wider active:scale-95 transition-transform text-sm shadow-md">Начать тренировку! 🚀</button>
+                <button onclick="finishOnboarding()" class="w-full text-gray-400 dark:text-gray-600 py-2 text-xs font-bold mt-1">Пропустить →</button>
+            </div>
+
+            <!-- Dots -->
+            <div class="flex justify-center gap-1.5 mt-4">
                 <div id="onb-dot-1" class="w-2 h-2 rounded-full bg-blue-500"></div>
                 <div id="onb-dot-2" class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
                 <div id="onb-dot-3" class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                <div id="onb-dot-4" class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                <div id="onb-dot-5" class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                <div id="onb-dot-6" class="w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600"></div>
             </div>
         </div>
     </div>
@@ -544,7 +657,7 @@
     </div>
 
     <!-- Модалка: Назначить ДЗ ученику -->
-    <div id="assign-hw-modal" class="fixed inset-0 bg-black/80 z-[10010] hidden flex-col items-center justify-center backdrop-blur-sm opacity-0 transition-opacity no-print">
+    <div id="assign-hw-modal" class="fixed inset-0 bg-black/80 z-[99999] hidden flex-col items-center justify-center backdrop-blur-sm opacity-0 transition-opacity no-print" style="will-change:transform;">
         <div class="bg-white dark:bg-[#1e1e1e] rounded-3xl p-6 w-[90%] max-w-sm flex flex-col gap-4 shadow-2xl">
             <div class="flex items-center justify-between">
                 <h3 class="font-black text-base dark:text-gray-300 uppercase tracking-widest">📝 Назначить ДЗ</h3>
@@ -591,6 +704,15 @@
     <div id="profile-modal" class="fixed inset-0 bg-black/80 z-[10005] hidden flex-col items-center justify-center backdrop-blur-sm opacity-0 transition-opacity no-print modal-content-hidden">
         <div class="bg-white dark:bg-[#1e1e1e] rounded-3xl p-6 w-[90%] max-w-sm flex flex-col gap-5 shadow-2xl">
             <h3 class="font-black text-xl dark:text-gray-300 text-center uppercase tracking-widest">👤 Профиль</h3>
+            <!-- Google Auth Block -->
+            <div class="bg-gray-50 dark:bg-[#181818] rounded-2xl p-4 border border-gray-200 dark:border-[#2c2c2c] flex flex-col gap-2">
+                <label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest">Аккаунт Google</label>
+                <div id="profile-google-status" class="text-[11px] font-bold text-gray-400">Не привязан</div>
+                <button onclick="signInWithGoogle()" class="flex items-center justify-center gap-2 w-full bg-white dark:bg-[#2c2c2c] border border-gray-300 dark:border-[#3f3f46] rounded-xl py-2.5 font-black text-xs text-gray-700 dark:text-gray-300 active:scale-95 transition-transform shadow-sm hover:bg-gray-50 dark:hover:bg-zinc-700">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Войти через Google
+                </button>
+            </div>
             <div><label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2 px-1">Имя и Фамилия</label><input type="text" id="profile-name-input" placeholder="Иванов Иван, 11 'А'" class="w-full p-4 border border-gray-200 rounded-2xl dark:bg-[#181818] dark:border-[#2c2c2c] dark:text-gray-300 outline-none font-bold shadow-inner"></div>
             <div><label class="block text-[10px] font-black text-gray-500 uppercase tracking-widest mb-2 px-1">Код класса (от учителя)</label><input type="text" id="profile-class-code" placeholder="Например: 4921" class="w-full p-4 font-mono border border-gray-200 rounded-2xl dark:bg-[#181818] dark:border-[#2c2c2c] dark:text-gray-300 outline-none text-center font-black text-lg text-blue-600 dark:text-blue-400 shadow-inner"></div>
             <div class="flex gap-3 mt-2"><button onclick="hideModal('profile-modal')" class="flex-1 bg-gray-100 hover:bg-gray-200 dark:bg-[#2c2c2c] dark:hover:bg-zinc-700 text-gray-800 dark:text-gray-300 py-4 rounded-2xl font-black uppercase tracking-wider transition-colors">Отмена</button><button onclick="saveProfileName()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl font-black uppercase tracking-wider transition-colors shadow-md active:scale-95">Сохранить</button></div>
@@ -932,8 +1054,18 @@
         window._pendingMode = null;
         window.pickTaskForMode = function(mode) {
             haptic('light');
+            // Detective and Red Pencil are standalone modes — no task selection needed
+            if (mode === 'detective' || mode === 'redpencil') {
+                quickStartGame(window.state.currentTask || 'task4', mode);
+                return;
+            }
+            // Flashcards always use task7 (Culture)
+            if (mode === 'flashcards') {
+                quickStartGame('task7', mode);
+                return;
+            }
             window._pendingMode = mode;
-            const modeNames = { 'speedrun': '⚡ Спидран', 'flashcards': '🃏 Карточки', 'mistakes': '🔥 Ошибки', 'study': '📖 Сюжеты', 'detective': '🕵️ Секретный архив', 'redpencil': '🖍️ Красный карандаш' };
+            const modeNames = { 'speedrun': '⚡ Спидран', 'mistakes': '🔥 Ошибки', 'study': '📖 Сюжеты' };
             $('tp-title').innerText = modeNames[mode] || 'Выберите задание';
             updateTaskPickerProgress();
             $('task-picker-modal').classList.remove('hidden');
@@ -1000,16 +1132,30 @@
         }
         window.nextOnbStep = function(step) {
             haptic('light');
-            for (let i = 1; i <= 3; i++) {
+            for (let i = 1; i <= 6; i++) {
                 const s = $('onb-step-' + i); if (s) s.classList.toggle('hidden', i !== step);
-                const d = $('onb-dot-' + i); if (d) { d.classList.toggle('bg-blue-500', i === step); d.classList.toggle('bg-gray-300', i !== step); d.classList.toggle('dark:bg-gray-600', i !== step); }
+                const d = $('onb-dot-' + i); if (d) { 
+                    d.classList.toggle('bg-blue-500', i === step); 
+                    d.classList.toggle('bg-gray-300', i !== step && i > step); 
+                    d.classList.toggle('bg-blue-200', i < step);
+                    d.classList.toggle('dark:bg-gray-600', i !== step);
+                }
             }
         };
         window.finishOnboarding = function() {
             haptic('medium');
+            // Save name/class from onboarding slide 6 if provided
+            const onbName = $('onb-name-input') ? $('onb-name-input').value.trim() : '';
+            const onbClass = $('onb-class-input') ? $('onb-class-input').value.trim() : '';
+            if (onbName) localStorage.setItem('student_manual_name', onbName);
+            if (onbClass) localStorage.setItem('student_class_code', onbClass);
             localStorage.setItem('ege_onboarding_done', '1');
             $('onboarding-overlay').classList.add('hidden');
             $('onboarding-overlay').classList.remove('flex');
+            if (onbName || onbClass) {
+                if (window.syncProgressToCloud) window.syncProgressToCloud();
+                showToast('✅', 'Профиль сохранён! Удачи на ЕГЭ!', 'bg-emerald-500', 'border-emerald-700');
+            }
         };
 
         // === PULL-TO-REFRESH ===
@@ -1702,7 +1848,20 @@
             Object.values(window.state.stats.factStreaks || {}).forEach(d => { if (window.isFactLearned(d)) { totalL++; if (d.nextReview > now) freshL++; } });
             updateText($('stat-streak'), window.state.stats.streak); updateText($('stat-solved'), window.state.stats.totalSolvedEver); if($('zen-stat-solved')) updateText($('zen-stat-solved'), window.state.stats.totalSolvedEver); updateText($('stat-learned'), totalL); updateText($('modal-stat-solved'), window.state.stats.totalSolvedEver); updateText($('modal-stat-mistakes'), window.state.mistakesPool.length);
             if (window.state.isHomeworkMode && window.state.hwTargetIndices && window.state.hwTargetIndices.length > 0 && $('hw-remaining')) updateText($('hw-remaining'), window.state.hwCurrentPool.length);
-            if (window.state.stats.hwFlashcardsToSolve > 0) { if($('personal-hw-alert')) $('personal-hw-alert').classList.remove('hidden'); if($('personal-hw-remaining')) updateText($('personal-hw-remaining'), window.state.stats.hwFlashcardsToSolve); if($('lobby-hw-banner')) $('lobby-hw-banner').classList.remove('hidden'); if($('lobby-hw-remaining')) updateText($('lobby-hw-remaining'), window.state.stats.hwFlashcardsToSolve); } 
+            if (window.state.stats.hwFlashcardsToSolve > 0) { 
+                if($('personal-hw-alert')) $('personal-hw-alert').classList.remove('hidden'); 
+                if($('personal-hw-remaining')) updateText($('personal-hw-remaining'), window.state.stats.hwFlashcardsToSolve); 
+                // Per-task breakdown
+                if($('personal-hw-breakdown')) {
+                    const parts = [];
+                    if (window.state.stats.hwTask4 > 0) parts.push('📍№4:' + window.state.stats.hwTask4);
+                    if (window.state.stats.hwTask5 > 0) parts.push('👤№5:' + window.state.stats.hwTask5);
+                    if (window.state.stats.hwTask7 > 0) parts.push('🎨№7:' + window.state.stats.hwTask7);
+                    $('personal-hw-breakdown').textContent = parts.length > 1 ? '(' + parts.join(' ') + ')' : '';
+                }
+                if($('lobby-hw-banner')) $('lobby-hw-banner').classList.remove('hidden'); 
+                if($('lobby-hw-remaining')) updateText($('lobby-hw-remaining'), window.state.stats.hwFlashcardsToSolve); 
+            } 
             else { if($('personal-hw-alert')) $('personal-hw-alert').classList.add('hidden'); if($('lobby-hw-banner')) $('lobby-hw-banner').classList.add('hidden'); }
             let h = totalL === 0 ? 100 : Math.round((freshL / totalL) * 100); let hC = 'text-emerald-400'; if (h < 50) hC = 'text-rose-400'; else if (h < 80) hC = 'text-yellow-400';
             if ($('stat-memory')) { $('stat-memory').parentElement.classList.remove('text-emerald-400', 'text-rose-400', 'text-yellow-400'); $('stat-memory').parentElement.classList.add(hC); updateText($('stat-memory'), h + '%'); }
@@ -1777,7 +1936,16 @@
             showModal('mistakes-list-modal');
         };
 
-        window.openProfileModal = function() { $('profile-name-input').value = localStorage.getItem('student_manual_name') || ''; $('profile-class-code').value = localStorage.getItem('student_class_code') || ''; showModal('profile-modal'); };
+        window.openProfileModal = function() {
+            $('profile-name-input').value = localStorage.getItem('student_manual_name') || '';
+            $('profile-class-code').value = localStorage.getItem('student_class_code') || '';
+            const gEmail = localStorage.getItem('google_email');
+            if ($('profile-google-status')) {
+                $('profile-google-status').textContent = gEmail ? '✅ ' + gEmail : 'Не привязан';
+                $('profile-google-status').className = gEmail ? 'text-[11px] font-bold text-emerald-600 mt-1' : 'text-[11px] font-bold text-gray-400 mt-1';
+            }
+            showModal('profile-modal');
+        };
         window.saveProfileName = function() { const nm = $('profile-name-input').value.trim(), cd = $('profile-class-code').value.trim(); if (nm) localStorage.setItem('student_manual_name', nm); if (cd !== undefined) localStorage.setItem('student_class_code', cd); showToast('✅', 'Профиль сохранен!', 'bg-emerald-500', 'border-emerald-700'); hideModal('profile-modal'); if (window.syncProgressToCloud) window.syncProgressToCloud(); };
 
         window.openAchievementsModal = function() {
@@ -1893,7 +2061,7 @@
     <!-- === FIREBASE === -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken, GoogleAuthProvider, signInWithPopup, linkWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { initializeFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         let firebaseConfig;
@@ -1923,28 +2091,85 @@
             let nId = userObj ? userObj.uid : 'anon_' + Date.now(); localStorage.setItem('stable_student_id', nId); return nId;
         }
 
+        // Normalize name for comparison: lowercase, collapse spaces, remove punctuation
+        function normalizeName(n) {
+            return (n || '').trim().toLowerCase().replace(/[^а-яёa-z0-9\s]/gi, '').replace(/\s+/g,' ');
+        }
+        // Compute similarity of two normalized names (Jaccard on trigrams)
+        function nameSimilarity(a, b) {
+            if (!a || !b) return 0;
+            if (a === b) return 1;
+            const trigrams = s => { const t = new Set(); for(let i=0;i<s.length-2;i++) t.add(s.slice(i,i+3)); return t; };
+            const ta = trigrams(a), tb = trigrams(b);
+            let inter = 0; ta.forEach(t => { if(tb.has(t)) inter++; });
+            return inter / (ta.size + tb.size - inter || 1);
+        }
+        function mergeTwo(base, extra) {
+            if ((extra.totalSolved || 0) > (base.totalSolved || 0)) {
+                base.totalSolved = extra.totalSolved;
+                if (extra.fullStateJson && extra.fullStateJson.length > 20) base.fullStateJson = extra.fullStateJson;
+            } else if (extra.fullStateJson && extra.fullStateJson.length > 20 && (!base.fullStateJson || base.fullStateJson.length <= 20)) {
+                base.fullStateJson = extra.fullStateJson;
+            }
+            base.timeSpent = Math.max(base.timeSpent || 0, extra.timeSpent || 0);
+            base.lastActive = Math.max(base.lastActive || 0, extra.lastActive || 0);
+            // Keep longer/more complete name
+            if ((extra.name || '').length > (base.name || '').length && !/(аноним|без имени)/i.test(extra.name)) {
+                base.name = extra.name;
+            }
+        }
         function mergeDuplicateStudents(students) {
-            const m = {}, r = [];
-            students.forEach(st => {
-                const nm = (st.name || '').trim().toLowerCase();
-                if ((st.totalSolved || 0) === 0) return;
-                if (!nm || nm === 'аноним' || nm.includes('без имени')) r.push(st);
-                else {
-                    const k = nm + '|' + (st.username || '').trim().toLowerCase();
-                    if (!m[k]) { m[k] = { ...st }; r.push(m[k]); } 
-                    else { 
-                        if ((st.totalSolved || 0) >= (m[k].totalSolved || 0)) {
-                            m[k].totalSolved = st.totalSolved;
-                            if (st.fullStateJson && st.fullStateJson.length > 20) m[k].fullStateJson = st.fullStateJson;
-                        } else if (st.fullStateJson && st.fullStateJson.length > 20 && (!m[k].fullStateJson || m[k].fullStateJson.length <= 20)) {
-                            m[k].fullStateJson = st.fullStateJson;
-                        }
-                        m[k].timeSpent = Math.max(m[k].timeSpent || 0, st.timeSpent || 0); 
-                        m[k].lastActive = Math.max(m[k].lastActive || 0, st.lastActive || 0); 
-                    }
+            // Step 1: filter zero-activity
+            let active = students.filter(s => (s.totalSolved || 0) > 0);
+            // Step 2: exact match by normalized name + username
+            const exactMap = {};
+            const result = [];
+            active.forEach(st => {
+                const nm = normalizeName(st.name);
+                const isAnon = !nm || nm === 'аноним' || nm.includes('без имени') || nm.includes('ученик');
+                if (isAnon) {
+                    // anonymous: try to keep as-is, will be fuzzy-merged below
+                    result.push({ ...st, _nm: nm, _anon: true });
+                    return;
                 }
-            }); 
-            return r;
+                const k = nm + '|' + (st.username || '').trim().toLowerCase();
+                if (!exactMap[k]) { exactMap[k] = { ...st, _nm: nm, _anon: false }; result.push(exactMap[k]); }
+                else { mergeTwo(exactMap[k], st); }
+            });
+            // Step 3: fuzzy-merge anonymous entries with existing named entries
+            const namedResult = result.filter(s => !s._anon);
+            const anonEntries = result.filter(s => s._anon);
+            anonEntries.forEach(anon => {
+                // Try to find a named entry whose tgId or uid partially matches
+                const anonUid = (anon.tgId || anon.uid || '').toString();
+                let matched = null;
+                // Match by tgId overlap (handles google_ vs numeric tgId)
+                if (anonUid) {
+                    matched = namedResult.find(n => {
+                        const nUid = (n.tgId || n.uid || '').toString();
+                        return nUid && (nUid === anonUid || nUid.includes(anonUid) || anonUid.includes(nUid));
+                    });
+                }
+                if (matched) { mergeTwo(matched, anon); }
+                else { namedResult.push(anon); } // keep as separate if no match
+            });
+            // Step 4: fuzzy-merge named entries with high similarity (>0.82)
+            const finalResult = [];
+            const used = new Set();
+            namedResult.forEach((st, i) => {
+                if (used.has(i)) return;
+                finalResult.push(st);
+                namedResult.forEach((other, j) => {
+                    if (j <= i || used.has(j)) return;
+                    if (nameSimilarity(st._nm, other._nm) > 0.82) {
+                        mergeTwo(st, other);
+                        used.add(j);
+                    }
+                });
+            });
+            // Clean up internal fields
+            finalResult.forEach(s => { delete s._nm; delete s._anon; });
+            return finalResult;
         }
         
         const initAuth = async () => {
@@ -1969,33 +2194,90 @@
         };
         initAuth();
 
+        // Google Sign-In for profile
+        window.signInWithGoogle = async function() {
+            const provider = new GoogleAuthProvider();
+            try {
+                let result;
+                if (fbUser && fbUser.isAnonymous) {
+                    // Try to link anonymous account to Google
+                    try {
+                        result = await linkWithPopup(fbUser, provider);
+                    } catch(linkErr) {
+                        // If already linked or other error, just sign in
+                        result = await signInWithPopup(auth, provider);
+                    }
+                } else {
+                    result = await signInWithPopup(auth, provider);
+                }
+                const user = result.user;
+                const gName = user.displayName || '';
+                const gEmail = user.email || '';
+                if (gName && !localStorage.getItem('student_manual_name')) {
+                    localStorage.setItem('student_manual_name', gName);
+                }
+                localStorage.setItem('stable_student_id', 'google_' + user.uid);
+                localStorage.setItem('google_uid', user.uid);
+                localStorage.setItem('google_email', gEmail);
+                if($('profile-google-status')) {
+                    $('profile-google-status').textContent = '✅ ' + (gEmail || gName);
+                    $('profile-google-status').className = 'text-[11px] font-bold text-emerald-600 mt-1';
+                }
+                if($('profile-name-input') && gName && !$('profile-name-input').value) {
+                    $('profile-name-input').value = gName;
+                }
+                showToast('✅', 'Вход через Google: ' + (gName || gEmail), 'bg-emerald-500', 'border-emerald-700');
+                if (window.syncProgressToCloud) window.syncProgressToCloud();
+            } catch(e) {
+                console.error('Google sign-in error:', e);
+                if (e.code !== 'auth/popup-closed-by-user') {
+                    showToast('❌', 'Ошибка входа через Google', 'bg-rose-500', 'border-rose-700');
+                }
+            }
+        };
+
         onAuthStateChanged(auth, async (u) => { 
             fbUser = u; 
             if (u) {
                 await window.loadProgressFromCloud(); 
                 window.syncProgressToCloud(); 
                 
-                // Receiver for Homework
+                // Receiver for Homework (per-task system)
                 onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'students', resolveUserId(u)), (docSnap) => {
                     if (docSnap.exists()) {
                         const data = docSnap.data();
-                        if (data.assignedTeacherHw && data.assignedTeacherHw > 0) {
-                            window.state.stats.hwFlashcardsToSolve = data.assignedTeacherHw;
+                        const t4 = data.hwAssignTask4 || 0;
+                        const t5 = data.hwAssignTask5 || 0;
+                        const t7 = data.hwAssignTask7 || 0;
+                        const totalHw = t4 + t5 + t7;
+                        if (totalHw > 0) {
+                            // Store per-task breakdown
+                            window.state.stats.hwTask4 = t4;
+                            window.state.stats.hwTask5 = t5;
+                            window.state.stats.hwTask7 = t7;
+                            window.state.stats.hwFlashcardsToSolve = totalHw;
                             window.state.isHomeworkMode = true;
-                            // Сохранить тип задания из ДЗ учителя
-                            if (data.assignedTeacherHwTask) {
-                                window.state.teacherHwTask = data.assignedTeacherHwTask;
-                                localStorage.setItem('teacher_hw_task', data.assignedTeacherHwTask);
-                            }
                             if (data.assignedTeacherHwDeadline) {
                                 localStorage.setItem('teacher_hw_deadline', data.assignedTeacherHwDeadline);
                             }
-                            // Reset counter in DB
-                            setDoc(docSnap.ref, { assignedTeacherHw: 0, assignedTeacherHwTask: null, assignedTeacherHwDeadline: null }, { merge: true }).catch(console.error);
-                            const taskLabels = { task4: 'Задание №4', task5: 'Задание №5', task7: 'Задание №7' };
-                            const taskLabel = taskLabels[data.assignedTeacherHwTask] || '';
+                            // Reset counters in DB
+                            setDoc(docSnap.ref, { hwAssignTask4: 0, hwAssignTask5: 0, hwAssignTask7: 0, assignedTeacherHw: 0 }, { merge: true }).catch(console.error);
+                            // Build readable message
+                            const parts = [];
+                            if (t4 > 0) parts.push(`📍№4: ${t4}`);
+                            if (t5 > 0) parts.push(`👤№5: ${t5}`);
+                            if (t7 > 0) parts.push(`🎨№7: ${t7}`);
                             const dlStr = data.assignedTeacherHwDeadline ? ` · до ${new Date(data.assignedTeacherHwDeadline + 'T00:00:00').toLocaleDateString('ru-RU')}` : '';
-                            showToast('🔥', `ДЗ: ${data.assignedTeacherHw} строк, ${taskLabel}${dlStr}`, 'bg-rose-500', 'border-rose-700');
+                            showToast('🔥', `ДЗ: ${parts.join(', ')}${dlStr}`, 'bg-rose-500', 'border-rose-700');
+                            saveProgress();
+                            if(window.updateGlobalUI) window.updateGlobalUI();
+                        } else if (data.assignedTeacherHw && data.assignedTeacherHw > 0) {
+                            // Legacy fallback
+                            window.state.stats.hwFlashcardsToSolve = data.assignedTeacherHw;
+                            window.state.isHomeworkMode = true;
+                            if (data.assignedTeacherHwTask) localStorage.setItem('teacher_hw_task', data.assignedTeacherHwTask);
+                            setDoc(docSnap.ref, { assignedTeacherHw: 0 }, { merge: true }).catch(console.error);
+                            showToast('🔥', `ДЗ: ${data.assignedTeacherHw} строк`, 'bg-rose-500', 'border-rose-700');
                             saveProgress();
                             if(window.updateGlobalUI) window.updateGlobalUI();
                         }
@@ -2163,7 +2445,17 @@
             }
             const accuracy = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : null;
 
-            // Per-task breakdown для PDF
+            // Per-task breakdown для PDF (with learned counts)
+            const allFactStreaks = stats.factStreaks || state.factStreaks || {};
+            function countLearnedForTask(taskKey) {
+                let count = 0;
+                const prefix = taskKey === 'task5' ? 't5_' : taskKey === 'task7' ? 't7_' : null;
+                Object.entries(allFactStreaks).forEach(([k, v]) => {
+                    const match = prefix ? k.startsWith(prefix) : (!k.startsWith('t5_') && !k.startsWith('t7_'));
+                    if (match && v && (v.level > 0 || v.streak >= 3)) count++;
+                });
+                return count;
+            }
             const taskStats = taskDefs.map(({ key, label, color }) => {
                 const taskEra = isNewFormat ? (rawEra[key] || {}) : (key === 'task4' ? rawEra : {});
                 let tc = 0, tt = 0;
@@ -2174,8 +2466,9 @@
                     tt += e.total   || 0;
                     if (e.total > 0) eras.push({ name: eName, correct: e.correct, total: e.total, pct: Math.round((e.correct/e.total)*100) });
                 }
-                return { key, label, color, correct: tc, total: tt, pct: tt > 0 ? Math.round((tc/tt)*100) : null, eras };
-            }).filter(t => t.total > 0);
+                const learned = countLearnedForTask(key);
+                return { key, label, color, correct: tc, total: tt, pct: tt > 0 ? Math.round((tc/tt)*100) : null, eras, learned };
+            }).filter(t => t.total > 0 || t.learned > 0);
 
             const dStat = stats.dailyStats || state.dailyStats || {};
             let wScore = 0;
@@ -2188,7 +2481,7 @@
                 if (dStr >= monStr) wScore += val;
                 last7.push({ date: dStr, val });
             }
-            if (wScore === 0 && (s.lastActive || 0) >= monday.getTime() && (s.totalSolved || 0) > 0) wScore = s.totalSolved;
+            // No totalSolved fallback — must come from actual dailyStats
 
             const daysSinceActive = s.lastActive ? Math.floor((Date.now() - s.lastActive) / 86400000) : 999;
             const lastActiveDate = s.lastActive ? new Date(s.lastActive) : null;
@@ -2427,6 +2720,12 @@
                     doc.setFillColor(241,245,249); doc.roundedRect(bx3,y,bw3,5,1,1,'F');
                     if (tk.pct !== null) { doc.setFillColor(...bc); doc.roundedRect(bx3,y,bw3*tk.pct/100,5,1,1,'F'); }
                     y += 9;
+                    // Learned facts for this task
+                    if (tk.learned > 0) {
+                        doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(16,185,129);
+                        doc.text(t(`  Vyucheno: ${tk.learned} faktov`), M+4, y+3);
+                        y += 6;
+                    }
                     // Подэпохи
                     tk.eras.forEach(era => {
                         const ec = era.pct >= 80 ? [16,185,129] : era.pct >= 60 ? [245,158,11] : [244,63,94];
@@ -2536,9 +2835,8 @@
                     let wScore = 0;
                     for (let d in dStat) { if (d >= monStr) wScore += (dStat[d].solved || 0); }
                     
-                    if (wScore === 0 && (st.lastActive || 0) >= monday.getTime() && (st.totalSolved || 0) > 0) {
-                        wScore = st.totalSolved;
-                    }
+                    // Note: do NOT fall back to totalSolved — that inflates weekly score incorrectly
+                    // If no dailyStats entries this week, weekly score stays 0
                     
                     st.weeklyScore = wScore;
                 });
@@ -2582,13 +2880,22 @@
             if (!db) return;
             const taskLabels = { task4: '№4 (География)', task5: '№5 (Личности)', task7: '№7 (Культура)' };
             const deadlineStr = deadline ? ` до ${new Date(deadline + 'T00:00:00').toLocaleDateString('ru-RU')}` : '';
+            // Per-task fields so multiple assignments accumulate
+            const taskField = { task4: 'hwAssignTask4', task5: 'hwAssignTask5', task7: 'hwAssignTask7' };
+            const field = taskField[task] || 'hwAssignTask4';
             try {
-                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'students', studentId), {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'students', studentId);
+                const snap = await getDoc(ref);
+                const existing = snap.exists() ? (snap.data()[field] || 0) : 0;
+                const updates = {
+                    [field]: existing + num,
+                    assignedTeacherHwDeadline: deadline || null,
+                    // Legacy field kept for backward compat
                     assignedTeacherHw: num,
-                    assignedTeacherHwTask: task || 'task4',
-                    assignedTeacherHwDeadline: deadline || null
-                });
-                showToast('✅', `ДЗ назначено: ${num} строк, задание ${taskLabels[task] || task}${deadlineStr}`, 'bg-emerald-500', 'border-emerald-700');
+                    assignedTeacherHwTask: task || 'task4'
+                };
+                await updateDoc(ref, updates);
+                showToast('✅', `ДЗ: ${num} строк, задание ${taskLabels[task] || task}${deadlineStr}`, 'bg-emerald-500', 'border-emerald-700');
             } catch(e) {
                 console.error(e);
                 showToast('❌', 'Ошибка назначения ДЗ', 'bg-rose-500', 'border-rose-700');
